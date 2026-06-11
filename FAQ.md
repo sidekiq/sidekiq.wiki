@@ -12,7 +12,7 @@ Essentially all three perform the same task, executing background jobs, but go a
 
 Performance is too variable to give a simple answer.  Most server-side work is dominated by I/O time and Sidekiq shines when lots of I/O is present.  You should see an order of magnitude improvement or more with one Sidekiq process vs one Resque or Delayed Job process.
 
-One large customer I'm aware of is processing ~500,000 jobs/min with Sidekiq with another customer reporting a peak of ~50,000 jobs/sec across several Redis shards.  Note that on dedicated hardware, Redis should be able to handle anywhere from 5,000 to 20,000 jobs/sec depending on features in use.  After that, you'll need to shard your application to use multiple Redis instances or use multiple independent applications.
+One large customer I'm aware of is processing ~500,000 jobs/min with Sidekiq with another customer reporting a peak of ~250,000 jobs/sec across many Redis shards. Note that on dedicated hardware, Redis should be able to handle anywhere from 5,000 to 25,000 jobs/sec depending on features in use.  After that, you'll need to shard your application to use multiple Redis instances or use multiple independent applications.
 
 One busy Redis (output from `redis-cli info`):
 
@@ -107,28 +107,6 @@ location ~ ^/assets/  {
 ```
 
 Use `^` to limit the scope of the match to top-level assets only.
-
-### Issue with X-SendFile
-
-Rack uses the X-SendFile header to serve Sidekiq's web UI assets out of the gem.  Since your gem installation is typically located outside of your deployed project root and some web servers do not serve files outside of the project root by default for security reasons, you may need to tweak your web server configuration.
-
-For example, in Apache you would need something like the following:
-
-```
-XSendFile on
-XSendFilePath /mnt/my_project-production/shared/bundle/jruby/1.9/gems/sidekiq-2.5.3/web/assets/javascripts/vendor/
-```
-
-NB: the asset paths will change with each gem upgrade, so you'll need to remember to update your server configuration whenever you update your Sidekiq installation or use a tool that can automate the process for you.
-
-### X-SendFile on Heroku
-
-If you are having issues with CSS/Images loading on the Sidekiq Web UI and you deploy your app to Heroku you will need to update the following in your production.rb environment config file.
-
-```
-config.action_dispatch.x_sendfile_header = 'X-Accel-Redirect'
-```
-Heroku uses Nginx to server up static assets so it needs this specific x_sendfile_header to serve the Sidekiq assets correctly.
 
 ## How do I push a job to Sidekiq without Ruby?
 
@@ -244,5 +222,14 @@ server_connections  = concurrency + redis_reserved
 ```
 
 [Source](https://github.com/sidekiq/sidekiq/issues/117), [tool](http://manuelvanrijn.nl/sidekiq-heroku-redis-calc/), [additional resource](https://medium.com/appaloosa-store-engineering/you-should-revise-your-redis-max-connections-setting-8136f063c916)
+
+## How do I ensure the integrity of the Sidekiq gem?
+
+We publish SHA256 hashes for each .gem file we release. You can find the database at [https://sidekiq.org/sha256sum.txt](https://sidekiq.org/sha256sum.txt). This file is [version controlled](https://github.com/sidekiq/site/blob/main/src/sha256sum.txt). Use `sha256sum filename` to print the SHA256 hash for that file:
+
+```
+ % sha256sum sidekiq-8.1.4.gem 
+2adc55ced233bfd56472b65666f00364ce8625cb297999cc39951a8d96572e94  sidekiq-8.1.4.gem
+```
 
 Previous: [Signals](Signals) Next: [Testing](Testing)
