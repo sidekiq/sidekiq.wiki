@@ -140,7 +140,6 @@ HTTP/1.1 200 OK
 HTTP/1.1 200 OK
 ```
 
-
 ## How do I upgrade Sidekiq Pro or Sidekiq Enterprise?
 
 Make sure you've locked Sidekiq to a specific major version in your `Gemfile`:
@@ -199,6 +198,14 @@ Yes, up to two weeks after purchase.  Let us know the reason and maybe we can he
 For the vast majority of customers, you will use the [Contributed Systems billing portal](https://billing.contribsys.com/).
 
 If you purchased Sidekiq Enterprise years ago via Quickbooks invoice, each annual invoice is paid separately so you'll enter your CC info each time.  Email support@contribsys.com if you need to update the email or other info.
+
+## What do I do if I'm not getting billing emails?
+
+Our billing emails are almost entirely sent from Stripe and their mail servers. Tips:
+
+0. Verify you are using the right account email. Each invoice shows the account email. If you use the wrong email, Stripe will not send anything.
+1. Check the Spam folder for your inbox.
+2. Verify no one has added a filter to delete or re-route Stripe emails.
 
 ## Can I request a change to the license terms?
 
