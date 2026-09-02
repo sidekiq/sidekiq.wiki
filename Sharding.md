@@ -1,5 +1,3 @@
-**Available in Sidekiq 3.0+**
-
 Sidekiq has a scalability limit: normally it can only use a single Redis server.  This usually isn't a problem: Redis is really fast and on good hardware you can pump ~25,000 jobs/sec through Redis before you'll start to hit the ceiling.  For people who want to go beyond that limit you have two choices:
 
 * Break your application into smaller applications.  You can use one Redis server per application.
@@ -7,23 +5,18 @@ Sidekiq has a scalability limit: normally it can only use a single Redis server.
 
 ## How to Shard
 
-The latter option is reasonably simple with the Sidekiq::Client updates in Sidekiq 3.0:
+Here's an example:
 
 ```ruby
-REDIS_A = ConnectionPool.new { Redis.new(...) }
-REDIS_B = ConnectionPool.new { Redis.new(...) }
-
-# To create a new connection pool for a namespaced Sidekiq worker:
-ConnectionPool.new do
-  client = Redis.new(:url => "Your Redis Url")
-  Redis::Namespace.new("Your Namespace", :redis => client)
-end
+# To create a new connection pool for different Sidekiq clusters
+REDIS_A = Sidekiq::RedisConnection.create(url: "Redis A URL")
+REDIS_B = Sidekiq::RedisConnection.create(url: "Redis B URL")
 
 # Create a job in the default redis instance
 SomeWorker.perform_async
 
 # Push a job to REDIS_A using the low-level Client API
-client = Sidekiq::Client.new(REDIS_A)
+client = Sidekiq::Client.new(pool: REDIS_A)
 client.push(...)
 client.push_bulk(...)
 
