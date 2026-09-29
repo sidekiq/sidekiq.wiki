@@ -3,6 +3,10 @@ Do you have long-running jobs which might take minutes or hours to finish?  Do y
 Sidekiq Enterprise 1.7.0 adds support for rolling restarts.  In this mode, a Sidekiq process will stop fetching  jobs immediately but will not exit until all jobs are complete.  There is no limit to the time it can continue running.
 Upon signalling a rolling restart, a new process will be started to pick up new jobs.
 
+## Setup
+
+Add `gem "einhorn", "~> 1.0"` to your Gemfile.
+
 ## How
 
 [einhorn](https://github.com/stripe/einhorn) is a special process manager which manages the rolling restart.  Use it to run `sidekiq` or `sidekiqswarm`:
