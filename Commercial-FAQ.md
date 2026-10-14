@@ -215,7 +215,7 @@ As of 2026, we no longer allow custom terms or agreements. This is pre-packaged 
 
 Sidekiq Pro is credit card only, no exceptions.
 
-See the [purchase page](https://billing.contribsys.com/sent/) for Sidekiq Enterprise billing options. An annual emailed invoice is available for licenses 400 threads and up. Connect with Contributed Systems on [bill.com](https://app.bill.com/network/contribsys) or [Coupa](https://supplier.coupahost.com/suppliers/public/contributed-systems-xoZ0k) for easy ACH payment. Customers are limited to five separate invoices per year. Beyond five licenses, the unlimited license is required.
+See the [purchase page](https://billing.contribsys.com/sent/) for Sidekiq Enterprise billing options. An annual emailed invoice is available for licenses 400 threads and up. Connect with Contributed Systems on [Zip](https://app.zip.com/vendor-profile/verified/066e082d-9512-75a5-8000-8eb18ceb7239), [bill.com](https://app.bill.com/network/contribsys) or [Coupa](https://supplier.coupahost.com/suppliers/public/contributed-systems-xoZ0k) for easy ACH payment. Customers are limited to five separate invoices per year. Beyond five licenses, the unlimited license is required.
 
 ## Disputing a Charge
 
