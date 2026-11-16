@@ -61,7 +61,7 @@ Read for more info:
 
 * [Commercial Support](Commercial-Support)
 * [Commercial FAQ](Commercial-FAQ)
-* [Commercial Collaboration](Commercial-Collaboration)
+* [Commercial Collaboration](Commercial-collaboration)
 
 ## Top Posts from @mperham
 
