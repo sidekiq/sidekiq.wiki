@@ -169,7 +169,7 @@ end
 
 ## Connection Pooling
 
-Sidekiq includes the [connection_pool gem](/mperham/connection_pool) which your Jobs can use.  With a connection pool, you can share a limited number of I/O connections among a larger number of threads.  
+Sidekiq includes the [connection_pool gem](//github.com/mperham/connection_pool) which your Jobs can use.  With a connection pool, you can share a limited number of I/O connections among a larger number of threads.  
 
 ```ruby
 class HardJob

@@ -303,7 +303,7 @@ Below is a collection of nagios checks that includes [check_sidekiq_queue](https
 1. Key metrics for each Sidekiq worker (mean and 95th percentile execution time, latency, error rate, etc). 
 2. GitHub-enhanced transaction traces of both timing and memory allocations for individual jobs.
 
-[Scout Sidekiq Monitoring](https://scoutapm.com/blog/monitor-sidekiq-jobs)
+[Scout Sidekiq Monitoring](https://www.scoutapm.com/blog/monitor-sidekiq-jobs)
 
 # Datadog
 

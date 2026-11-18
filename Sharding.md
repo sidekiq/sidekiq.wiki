@@ -41,7 +41,7 @@ You can use `sidekiq/api` with any shard by wrapping your API usage within a `Si
 
 Sharding comes with some limitations:
 
-1. The OSS Web UI is limited to the default connection pool. Sidekiq Pro supports multiple shards in the same process, see [Pro-Web-UI](/sidekiq/sidekiq/wiki/Pro-Web-UI#sharding).
+1. The OSS Web UI is limited to the default connection pool. Sidekiq Pro supports multiple shards in the same process, see [Pro-Web-UI](Pro-Web-UI#sharding).
 1. You need to spin up Sidekiq processes to execute jobs from each Redis instance. A Sidekiq process only executes jobs from a single Redis instance.
 1. Sharding increases the complexity of your system.  It's harder to mentally track which jobs are going where, making debugging harder.
 

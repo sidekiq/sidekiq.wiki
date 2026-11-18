@@ -53,7 +53,7 @@ The `unique_until` option allows you to control when the unique lock is removed.
 The alternative value is `start`: the job will unlock right before it
 starts executing.  This fixes the possibility of a race condition for
 some unique jobs between the finish of the job and unlocking: read
-[#3471](/sidekiq/sidekiq/issues/3471#issuecomment-300866335) for detail.
+[#3471](//github.com/sidekiq/sidekiq/issues/3471#issuecomment-300866335) for detail.
 
 ```ruby
 sidekiq_options unique_for: 20.minutes, unique_until: :start

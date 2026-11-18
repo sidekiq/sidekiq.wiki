@@ -352,7 +352,7 @@ Stuck batches are almost always due to forced process death. Remember to use the
 - You can dynamically add jobs to a Batch but **only** by another job within that batch (or child batch).  It is not safe to modify a Batch outside of the batch or within its callbacks.
 - Batches don't work well with ActiveJob because an ActiveJob retry looks like a success to Sidekiq. Please use native Sidekiq::Jobs.
 - Don't ever disable retries in a batch job.  If the job fails, it disappears and the batch will never succeed. You need retries to diagnose and fix the job so the batch succeeds.
-- Be careful using job uniqueness with a batch. If an error is raised while defining the batch jobs, the lock will remain in Redis but the job will never be pushed to Redis. See [sidekiq/sidekiq#3662](/sidekiq/sidekiq/issues/3662) for details.
+- Be careful using job uniqueness with a batch. If an error is raised while defining the batch jobs, the lock will remain in Redis but the job will never be pushed to Redis. See [sidekiq/sidekiq#3662](//github.com/sidekiq/sidekiq/issues/3662) for details.
 - Batches can contain scheduled jobs too, e.g. `perform_in(10.minutes)`.  This will prevent the batch from finishing until that scheduled job runs.
 - I've heard from multiple customers using batches with millions of jobs.  It is not known how high Batches scale but I recommend verifying your Redis instance sizing before pushing the envelope.
 - Seeing "negative pending" batches?  Make sure you've configured Redis

@@ -234,7 +234,7 @@ With this callback, you can email yourself, send a Slack message, etc so you kno
 
 ## Process Crashes
 
-Sidekiq uses the exact same Redis logic as Resque for fetching jobs. This has a serious consequence: If the Sidekiq process segfaults or crashes the Ruby VM, any jobs that were executing will be lost. If the Sidekiq process is killed due to CPU or memory limits, any jobs that were executing will be lost. [Sidekiq Pro](https://sidekiq.org/products/pro.html) offers a [reliable queueing](Reliability) feature which does not lose those jobs.
+Sidekiq uses the exact same Redis logic as Resque for fetching jobs. This has a serious consequence: If the Sidekiq process segfaults or crashes the Ruby VM, any jobs that were executing will be lost. If the Sidekiq process is killed due to CPU or memory limits, any jobs that were executing will be lost. [Sidekiq Pro](https://sidekiq.org/products/pro) offers a [reliable queueing](Reliability) feature which does not lose those jobs.
 
 ## No More Bike Shedding
 

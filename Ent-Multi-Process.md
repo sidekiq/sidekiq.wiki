@@ -46,7 +46,7 @@ Note the swarm feature is not useful on 1x and 2x dynos which don't have enough 
 
 ### systemd
 
-Sidekiq has a [sample systemd unit file here](/sidekiq/sidekiq/blob/main/examples/systemd/sidekiq.service).  Starting sidekiqswarm instead is almost identical, just update the `ExecStart` line and configure the environment as necessary:
+Sidekiq has a [sample systemd unit file here](//github.com/sidekiq/sidekiq/blob/main/examples/systemd/sidekiq.service).  Starting sidekiqswarm instead is almost identical, just update the `ExecStart` line and configure the environment as necessary:
 
 ```
 # if you want to override the default number of processes
@@ -80,7 +80,7 @@ gem "rails", require: "rails/all"
 ```
 
 This supercedes the require at the top of `config/application.rb`. See
-[#4766](/sidekiq/sidekiq/issues/4766) for a discussion on preload breakage.
+[#4766](//github.com/sidekiq/sidekiq/issues/4766) for a discussion on preload breakage.
 
 
 ## Application Preload

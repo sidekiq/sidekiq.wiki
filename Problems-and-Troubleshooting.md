@@ -3,7 +3,7 @@
 Read below for tips.  If you still need help, you can:
 
 * Ask your question in [The Sidekiq Google Group](https://groups.google.com/forum/#!forum/sidekiq)
-* [Open a GitHub issue](../issues/new).  (Don't be afraid to open an issue, even if it's not a Sidekiq bug.  An issue is just a conversation, not an accusation!)
+* [Open a GitHub issue](//github.com/sidekiq/sidekiq/issues/new).  (Don't be afraid to open an issue, even if it's not a Sidekiq bug.  An issue is just a conversation, not an accusation!)
 
 You **should not** email any Sidekiq committer privately.  Please respect our time and efforts by sticking to one of the two above.  Remember also that Sidekiq is free, open source software: support is not guaranteed, it's best effort according to the availability of the Sidekiq committers.  Sidekiq Pro and Enterprise customers get guaranteed support.
 
@@ -22,10 +22,10 @@ Most popular Rubygems are thread-safe in my experience.  A few exceptions to thi
 Some gems can be troublesome:
 
 * `scout_apm`: `bundle up scout_apm` to get a fixed version.
-* RMagick (see [#338](../issues/338), try mini_magick instead)
+* RMagick (see [#338](//github.com/sidekiq/sidekiq/issues/338), try mini_magick instead)
 * mail (use `Mail.eager_autoload!` per https://github.com/mikel/mail/issues/912)
 * `oj` and `yajl-ruby` both have compatibility issues with `json` that
-can [break Sidekiq](/sidekiq/sidekiq/issues/4751).
+can [break Sidekiq](//github.com/sidekiq/sidekiq/issues/4751).
 * In Rails 6.0, [ActionText can lock up Sidekiq](https://github.com/rails/rails/issues/36810). It is fixed in Rails 6.1 but has not been backported as of Rails 6.0.3.5.
 
 ## Writing thread-safe code
